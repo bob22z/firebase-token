@@ -1,0 +1,13 @@
+[package]
+name = "firebase-token"
+version = "0.4.0"
+edition = "2024"
+authors = ["Bob <bob22.zhang@gmail.com>"]
+
+[dependencies]
+tokio = "1"
+reqwest = { version = "0.12", features = ["json"] }
+jsonwebtoken = "9"
+serde = { version = "1", features = ["derive"] }
+tracing = "0.1"
+thiserror = "2"
