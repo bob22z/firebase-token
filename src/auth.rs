@@ -1,6 +1,6 @@
 use std::{sync::Arc, time::Duration};
 
-use serde::de::DeserializeOwned;
+use serde::Deserialize;
 use tokio::{sync::RwLock, task::JoinHandle};
 
 use crate::{
@@ -9,6 +9,15 @@ use crate::{
 };
 
 const FALLBACK_TIMEOUT: Duration = Duration::from_secs(10);
+
+#[derive(Debug, Deserialize)]
+pub struct Claims {
+    pub aud: String,
+    pub exp: i64,
+    pub iss: String,
+    pub sub: String,
+    pub iat: i64,
+}
 
 pub struct FirebaseAuth {
     verifier: Arc<RwLock<JwkVerifier>>,
@@ -26,7 +35,7 @@ impl FirebaseAuth {
         Ok(FirebaseAuth { verifier, handler })
     }
 
-    pub async fn verify<T: DeserializeOwned>(&self, token: &str) -> Result<T, VerificationError> {
+    pub async fn verify(&self, token: &str) -> Result<Claims, VerificationError> {
         let verifier = self.verifier.read().await;
         verifier.verify(token)
     }

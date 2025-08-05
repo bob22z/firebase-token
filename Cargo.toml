@@ -1,8 +1,12 @@
 [package]
 name = "firebase-token"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2024"
 authors = ["Bob <bob22.zhang@gmail.com>"]
+license = "MIT"
+keywords = ["firebase"]
+description = "Auth with firebase"
+documentation = "https://docs.rs/firebase-token"
 
 [dependencies]
 tokio = "1"
